@@ -13,7 +13,7 @@
         <a th:href="@{/korisnici/novi}" href="#">Dodaj</a>
     </nav>
     <span class="desno">
-        prijavljen: <span class="naglasak" th:text="${trenutniKorisnik}">korisnik</span>
+        prijavljen: <span class="naglasak" th:text="${trenutniKORISNIK}">KORISNIK</span>
         ·
         <form th:action="@{/logout}" method="post" style="display:inline">
             <button class="gumb sekundarni" style="padding:0.2rem 0.6rem">Odjava</button>
@@ -41,7 +41,7 @@
                        class="gumb" style="padding:0.25rem 0.6rem">Uredi</a>
                     <!-- DELETE preko skrivenog _method polja (HiddenHttpMethodFilter) -->
                     <form th:action="@{/korisnici/{id}(id=${k.id})}" method="post"
-                          onsubmit="return confirm('Obrisati korisnika?');">
+                          onsubmit="return confirm('Obrisati KORISNIKa?');">
                         <input type="hidden" name="_method" value="delete"/>
                         <button class="gumb sekundarni" style="padding:0.25rem 0.6rem; background:#b3402b">
                             Obriši
@@ -52,7 +52,7 @@
             </tbody>
         </table>
         <p style="margin-top:1rem">
-            <a th:href="@{/korisnici/novi}" href="#" class="gumb">+ Dodaj korisnika</a>
+            <a th:href="@{/korisnici/novi}" href="#" class="gumb">+ Dodaj KORISNIKa</a>
         </p>
     </div>
 </main>

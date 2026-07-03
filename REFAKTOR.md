@@ -19,7 +19,7 @@ servis, sigurnost) ostaje **potpuno nepromijenjen**.
    web / REST kontroleri
             │
             ▼
-     KorisnikServis  ──►  KorisnikRepozitorij   (PORT — sučelje)
+     KORISNIKServis  ──►  KORISNIKRepozitorij   (PORT — sučelje)
                                   ▲
             ┌─────────────────────┼─────────────────────┐
             │                     │                     │
@@ -28,12 +28,12 @@ servis, sigurnost) ostaje **potpuno nepromijenjen**.
     jdbc-template)            data-jdbc)            jpa)
 ```
 
-- **Domena** `model/Korisnik` je čisti POJO — bez ijedne persistence anotacije.
-- **Port** `repozitorij/KorisnikRepozitorij` je tehnološki neutralno sučelje.
+- **Domena** `model/KORISNIK` je čisti POJO — bez ijedne persistence anotacije.
+- **Port** `repozitorij/KORISNIKRepozitorij` je tehnološki neutralno sučelje.
 - **Tri adaptera**, svaki označen s `@ConditionalOnProperty`, implementiraju port.
 - **Servis** ovisi samo o portu; Spring ubrizga onaj adapter koji je aktivan.
 
-Samo **jedan** bean tipa `KorisnikRepozitorij` postoji u kontekstu u danom
+Samo **jedan** bean tipa `KORISNIKRepozitorij` postoji u kontekstu u danom
 trenutku — onaj čiji `@ConditionalOnProperty` odgovara postavci.
 
 ---
@@ -42,14 +42,14 @@ trenutku — onaj čiji `@ConditionalOnProperty` odgovara postavci.
 
 | Datoteka | Promjena |
 |---|---|
-| `model/Korisnik.java` | uklonjene JPA anotacije → čisti POJO |
-| `repo/KorisnikRepo.java` | **obrisano** (zamijenjeno portom + adapterima) |
-| `repozitorij/KorisnikRepozitorij.java` | **novo** — port (sučelje) |
+| `model/KORISNIK.java` | uklonjene JPA anotacije → čisti POJO |
+| `repo/KORISNIKRepo.java` | **obrisano** (zamijenjeno portom + adapterima) |
+| `repozitorij/KORISNIKRepozitorij.java` | **novo** — port (sučelje) |
 | `repozitorij/jdbctemplate/…` | **novo** — adapter na JdbcTemplate |
-| `repozitorij/datajdbc/…` | **novo** — `KorisnikRedak`, `CrudRepository`, adapter |
-| `repozitorij/jpa/…` | **novo** — `KorisnikEntitet`, `JpaRepository`, adapter |
-| `servis/KorisnikServisImpl.java` | ovisi o portu; `spremi` radi INSERT/UPDATE |
-| `rest/KorisnikRestController.java` | dodan `GET /api/korisnici/grad/{grad}` |
+| `repozitorij/datajdbc/…` | **novo** — `KORISNIKRedak`, `CrudRepository`, adapter |
+| `repozitorij/jpa/…` | **novo** — `KORISNIKEntitet`, `JpaRepository`, adapter |
+| `servis/KORISNIKServisImpl.java` | ovisi o portu; `spremi` radi INSERT/UPDATE |
+| `rest/KORISNIKRestController.java` | dodan `GET /api/korisnici/grad/{grad}` |
 | `pom.xml` | dodani `starter-data-jdbc` i `starter-jdbc` |
 | `resources/schema.sql` | **novo** — shema se stvara eksplicitno |
 | `resources/application.properties` | `app.repozitorij`, `ddl-auto=none`, `sql.init.mode=always` |
@@ -62,10 +62,10 @@ Na classpathu su istovremeno `spring-data-jpa` i `spring-data-jdbc`. Spring Data
 koristi **strogu (strict) detekciju**: repozitorij pripada modulu prema
 anotacijama svoje domenske klase i baznom sučelju.
 
-- `KorisnikJpaCrudRepo extends JpaRepository<KorisnikEntitet, …>` →
-  `KorisnikEntitet` ima `@jakarta.persistence.Entity` → **JPA modul**.
-- `KorisnikJdbcCrudRepo extends CrudRepository<KorisnikRedak, …>` →
-  `KorisnikRedak` ima `@org.springframework.data.relational…Table` → **JDBC modul**.
+- `KORISNIKJpaCrudRepo extends JpaRepository<KORISNIKEntitet, …>` →
+  `KORISNIKEntitet` ima `@jakarta.persistence.Entity` → **JPA modul**.
+- `KORISNIKJdbcCrudRepo extends CrudRepository<KORISNIKRedak, …>` →
+  `KORISNIKRedak` ima `@org.springframework.data.relational…Table` → **JDBC modul**.
 
 Zato ih Spring ispravno razdvaja. (Ako biste ikad htjeli i fizički isključiti
 neaktivni modul, dodajte `@EnableJpaRepositories` / `@EnableJdbcRepositories` s

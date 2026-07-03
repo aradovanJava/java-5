@@ -1,10 +1,8 @@
 package hr.radovan.springboot.repozitorij.jpa;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+import java.util.List;
 
 /**
  * JPA entitet — mapira tablicu KORISNIK preko Hibernatea.
@@ -15,7 +13,7 @@ import jakarta.persistence.Table;
  * modulu — pa oba mogu koegzistirati na classpathu bez sukoba.
  */
 @Entity
-@Table(name = "korisnik")
+@Table(name = "KORISNIK")
 public class KorisnikEntitet {
 
     @Id
@@ -25,6 +23,9 @@ public class KorisnikEntitet {
     private String ime;
     private String email;
     private String grad;
+
+    @OneToMany(mappedBy = "korisnikEntitet", fetch = FetchType.EAGER)
+    private List<StanUMorhu> stanoviUMorhu;
 
     public KorisnikEntitet() {
     }
@@ -47,4 +48,12 @@ public class KorisnikEntitet {
 
     public String getGrad() { return grad; }
     public void setGrad(String grad) { this.grad = grad; }
+
+    public List<StanUMorhu> getStanoviUMorhu() {
+        return stanoviUMorhu;
+    }
+
+    public void setStanUMorhu(List<StanUMorhu> stanoviUMorhu) {
+        this.stanoviUMorhu = stanoviUMorhu;
+    }
 }

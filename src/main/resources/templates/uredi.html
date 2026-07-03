@@ -2,7 +2,7 @@
 <html lang="hr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Uredi korisnika</title>
+    <title>Uredi KORISNIKa</title>
     <link rel="stylesheet" th:href="@{/css/stil.css}" href="../static/css/stil.css">
 </head>
 <body>
@@ -13,11 +13,11 @@
 
 <main>
     <p class="kicker">PUT · uređivanje</p>
-    <h1>Uredi korisnika #<span th:text="${korisnik.id}">0</span></h1>
+    <h1>Uredi KORISNIKa #<span th:text="${KORISNIK.id}">0</span></h1>
 
     <div class="kartica">
         <!-- HTML forma šalje POST; _method=put ga pretvara u PUT (HiddenHttpMethodFilter) -->
-        <form th:action="@{/korisnici/{id}(id=${korisnik.id})}" th:object="${korisnik}"
+        <form th:action="@{/korisnici/{id}(id=${KORISNIK.id})}" th:object="${KORISNIK}"
               method="post" action="#">
             <input type="hidden" name="_method" value="put"/>
             <div>

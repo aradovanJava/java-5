@@ -99,7 +99,7 @@ sadrži aplikaciju, sve ovisnosti i ugrađeni Tomcat. Pokreće se bilo gdje gdje
 
 | URL | Opis |
 |---|---|
-| `/` → `/korisnici` | popis korisnika (GET) |
+| `/` → `/korisnici` | popis KORISNIKa (GET) |
 | `/korisnici/novi` | obrazac za unos (POST) |
 | `/korisnici/{id}/uredi` | uređivanje (PUT preko `_method`) |
 | gumb „Obriši" | brisanje (DELETE preko `_method`) |
@@ -147,8 +147,8 @@ spring-boot-primjer/
     ├── main/
     │   ├── java/hr/radovan/springboot/
     │   │   ├── Aplikacija.java                @SpringBootApplication + main
-    │   │   ├── model/Korisnik.java            @Entity
-    │   │   ├── repo/KorisnikRepo.java         JpaRepository
+    │   │   ├── model/KORISNIK.java            @Entity
+    │   │   ├── repo/KORISNIKRepo.java         JpaRepository
     │   │   ├── servis/                        @Service, @Transactional
     │   │   ├── web/                           @Controller (Thymeleaf) + LoginController
     │   │   ├── rest/                          @RestController + AuthRestController (JWT)
@@ -167,7 +167,7 @@ spring-boot-primjer/
 1. Uključi **H2 konzolu** (`spring.h2.console.enabled=true`) i dopusti `/h2-console/**` u Securityju.
 2. Dodaj **Actuator** (`spring-boot-starter-actuator`) i pogledaj `/actuator/health`.
 3. **Profili**: `application-dev.properties` / `application-prod.properties`.
-4. Spremi korisnike u bazu (`UserDetailsService` nad JPA repozitorijem).
+4. Spremi KORISNIKe u bazu (`UserDetailsService` nad JPA repozitorijem).
 5. Globalna obrada iznimaka `@RestControllerAdvice`.
 6. Napiši testove: `@WebMvcTest` (controlleri) i `@DataJpaTest` (repozitorij).
 

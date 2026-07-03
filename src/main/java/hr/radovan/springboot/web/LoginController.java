@@ -15,7 +15,7 @@ public class LoginController {
         return "login";
     }
 
-    /** Korijen preusmjeri na popis korisnika. */
+    /** Korijen preusmjeri na popis KORISNIKa. */
     @GetMapping("/")
     public String pocetna() {
         return "redirect:/korisnici";

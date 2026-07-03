@@ -2,7 +2,7 @@
 <html lang="hr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Dodaj korisnika</title>
+    <title>Dodaj KORISNIKa</title>
     <link rel="stylesheet" th:href="@{/css/stil.css}" href="../static/css/stil.css">
 </head>
 <body>
@@ -13,11 +13,11 @@
 
 <main>
     <p class="kicker">POST · unos</p>
-    <h1>Dodaj korisnika</h1>
+    <h1>Dodaj KORISNIKa</h1>
 
     <div class="kartica">
         <!-- th:object veže polja na model; CSRF token Thymeleaf doda automatski -->
-        <form th:action="@{/korisnici}" th:object="${korisnik}" method="post" action="#">
+        <form th:action="@{/korisnici}" th:object="${KORISNIK}" method="post" action="#">
             <div>
                 <label for="ime">Ime</label>
                 <input type="text" id="ime" th:field="*{ime}" placeholder="Ime i prezime">

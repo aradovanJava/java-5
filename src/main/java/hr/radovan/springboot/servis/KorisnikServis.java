@@ -15,6 +15,8 @@ public interface KorisnikServis {
 
     Korisnik azuriraj(Long id, Korisnik izmjene);
 
+    void azurirajSve();
+
     void obrisi(Long id);
 
     List<Korisnik> dohvatiPoGradu(String grad);

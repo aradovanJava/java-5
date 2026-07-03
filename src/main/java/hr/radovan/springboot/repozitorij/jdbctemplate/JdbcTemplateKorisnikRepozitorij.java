@@ -10,6 +10,8 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +29,7 @@ import java.util.Optional;
 public class JdbcTemplateKorisnikRepozitorij implements KorisnikRepozitorij {
 
     private final JdbcTemplate jdbc;
+    private final JdbcTemplateStanUMorhuRepozitorij stanUMorhuRepozitorij;
 
     /** Redak baze -> domenski objekt. */
     private static final RowMapper<Korisnik> MAPER = (rs, redniBroj) -> new Korisnik(
@@ -36,13 +39,28 @@ public class JdbcTemplateKorisnikRepozitorij implements KorisnikRepozitorij {
             rs.getString("grad")
     );
 
-    public JdbcTemplateKorisnikRepozitorij(JdbcTemplate jdbc) {
+
+
+    public JdbcTemplateKorisnikRepozitorij(JdbcTemplate jdbc, JdbcTemplateStanUMorhuRepozitorij jdbcTemplateStanUMorhuRepozitorij) {
         this.jdbc = jdbc;
+        this.stanUMorhuRepozitorij = jdbcTemplateStanUMorhuRepozitorij;
     }
 
     @Override
     public List<Korisnik> dohvatiSve() {
-        return jdbc.query("SELECT id, ime, email, grad FROM korisnik ORDER BY id", MAPER);
+        return jdbc.query("SELECT id, ime, email, grad FROM korisnik ORDER BY id", new RowMapper<Korisnik>() {
+
+            public Korisnik mapRow(ResultSet rs, int rowNum) throws SQLException {
+                Korisnik korisnik = new Korisnik();
+                Long korisnikId = rs.getLong("id");
+                korisnik.setId(korisnikId);
+                korisnik.setIme(rs.getString("ime"));
+                korisnik.setEmail(rs.getString("email"));
+                korisnik.setGrad(rs.getString("grad"));
+                korisnik.setStanovi(stanUMorhuRepozitorij.dohvatiSveStanoveUMorhuZaKorisnika(korisnikId));
+                return korisnik;
+            }
+        });
     }
 
     @Override

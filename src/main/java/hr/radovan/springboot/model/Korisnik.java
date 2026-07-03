@@ -1,7 +1,12 @@
 package hr.radovan.springboot.model;
 
+import hr.radovan.springboot.repozitorij.StanUMorhuRepozitorij;
+import hr.radovan.springboot.repozitorij.jpa.StanUMorhu;
+
+import java.util.List;
+
 /**
- * Domenski model korisnika — ČISTI POJO bez ijedne persistence anotacije.
+ * Domenski model KORISNIKa — ČISTI POJO bez ijedne persistence anotacije.
  *
  * Ovo je ključ refaktora: domena ne zna NIŠTA o tome kako se podatci pohranjuju.
  * Svaki repozitorij (JdbcTemplate / Spring Data JDBC / Spring Data JPA) mapira
@@ -16,6 +21,7 @@ public class Korisnik {
     private String ime;
     private String email;
     private String grad;
+    private List<StanUMorhu> stanovi;
 
     public Korisnik() {
     }
@@ -42,4 +48,12 @@ public class Korisnik {
 
     public String getGrad() { return grad; }
     public void setGrad(String grad) { this.grad = grad; }
+
+    public List<StanUMorhu> getStanovi() {
+        return stanovi;
+    }
+
+    public void setStanovi(List<StanUMorhu> stanovi) {
+        this.stanovi = stanovi;
+    }
 }

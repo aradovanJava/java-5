@@ -2,9 +2,11 @@ package hr.radovan.springboot.servis;
 
 import hr.radovan.springboot.model.Korisnik;
 import hr.radovan.springboot.repozitorij.KorisnikRepozitorij;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
@@ -20,6 +22,7 @@ import java.util.Optional;
  */
 @Service
 @Transactional
+@Slf4j
 public class KorisnikServisImpl implements KorisnikServis {
 
     private final KorisnikRepozitorij repo;
@@ -31,7 +34,12 @@ public class KorisnikServisImpl implements KorisnikServis {
     @Override
     @Transactional(readOnly = true)
     public List<Korisnik> dohvatiSve() {
-        return repo.dohvatiSve();
+        log.debug("Započet dohvat svih podataka iz baze o korisnicma...");
+        long startTime = Instant.now().toEpochMilli();
+        List<Korisnik> korisnici = repo.dohvatiSve();
+        long endTime = Instant.now().toEpochMilli();
+        log.debug("Završen dohvat svih podataka iz baze o korisnicima, trajalo je " + (endTime - startTime) + " ms");
+        return korisnici;
     }
 
     @Override
@@ -53,7 +61,23 @@ public class KorisnikServisImpl implements KorisnikServis {
         k.setIme(izmjene.getIme());
         k.setEmail(izmjene.getEmail());
         k.setGrad(izmjene.getGrad());
-        return repo.spremi(k); // id != null -> UPDATE
+        //log.debug("Započeto ažuriranje svih podataka u bazi o korisnicma...");
+        //long startTime = Instant.now().toEpochMilli();
+        Korisnik azuriraniKORISNIK = repo.spremi(k); // id != null -> UPDATE
+        //long endTime = Instant.now().toEpochMilli();
+        //log.debug("Završeno ažuriranje svih podataka iz baze o korisnicima, trajalo je " + (endTime - startTime) + " ms");
+        return azuriraniKORISNIK;
+    }
+
+    @Override
+    public void azurirajSve() {
+        List<Korisnik> korisniciZaAzuriranjeList = dohvatiSve();
+        korisniciZaAzuriranjeList.stream().forEach(k -> k.setIme(k.getIme() + "1"));
+        log.debug("Započeto ažuriranje svih podataka u bazi o korisnicma...");
+        long startTime = Instant.now().toEpochMilli();
+        korisniciZaAzuriranjeList.stream().forEach(k -> azuriraj(k.getId(), k));
+        long endTime = Instant.now().toEpochMilli();
+        log.debug("Završeno ažuriranje svih podataka iz baze o korisnicima, trajalo je " + (endTime - startTime) + " ms");
     }
 
     @Override
